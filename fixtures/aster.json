@@ -1,0 +1,8 @@
+{
+  "domain": "example.org",
+  "sections": ["atlas", "harbor", "grove", "studio", "quartz", "cedar"],
+  "reference_format": "lower_hex",
+  "env_stem": "ASTER_REGION",
+  "config_stem": "catalog.slot",
+  "folders": ["refs", "notes"]
+}

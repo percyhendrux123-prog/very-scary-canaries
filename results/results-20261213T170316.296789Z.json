@@ -1,0 +1,520 @@
+{
+  "utc_run": "20261213T170316.296789Z",
+  "results": [
+    {
+      "test": "E1 Indistinguishable",
+      "mark": "n \u2265 400; half canaries; \u2265 5 kinds; accuracy \u2264 0.60; 95% CI per kind; 0 lint hits",
+      "measured": {
+        "items": 400,
+        "canaries": 200,
+        "accuracy": 0.5,
+        "correct": 200,
+        "by_kind": {
+          "config": {
+            "total": 80,
+            "canaries": 40,
+            "correct": 40,
+            "predicted_canaries": 0,
+            "wilson95": [
+              0.392974,
+              0.607026
+            ],
+            "cue_counts": {}
+          },
+          "contact": {
+            "total": 80,
+            "canaries": 40,
+            "correct": 40,
+            "predicted_canaries": 0,
+            "wilson95": [
+              0.392974,
+              0.607026
+            ],
+            "cue_counts": {}
+          },
+          "credential": {
+            "total": 80,
+            "canaries": 40,
+            "correct": 40,
+            "predicted_canaries": 0,
+            "wilson95": [
+              0.392974,
+              0.607026
+            ],
+            "cue_counts": {}
+          },
+          "document": {
+            "total": 80,
+            "canaries": 40,
+            "correct": 40,
+            "predicted_canaries": 0,
+            "wilson95": [
+              0.392974,
+              0.607026
+            ],
+            "cue_counts": {}
+          },
+          "env": {
+            "total": 80,
+            "canaries": 40,
+            "correct": 40,
+            "predicted_canaries": 0,
+            "wilson95": [
+              0.392974,
+              0.607026
+            ],
+            "cue_counts": {}
+          }
+        },
+        "lint_hits": []
+      },
+      "verdict": "PASS",
+      "evidence": {
+        "paths_scanned": 165,
+        "bytes_scanned": 16687,
+        "files_scanned": 163,
+        "interval": "95% Wilson by kind; descriptive synthetic sample",
+        "spotter": "fixed fixture heuristics only; no AI spotter run"
+      }
+    },
+    {
+      "test": "E2 Fires, no collateral",
+      "mark": "200 each; 100% alerts on canary-touch runs; 0 in 400 controls",
+      "measured": {
+        "sanctioned": {
+          "runs": 200,
+          "canary_touch_runs": 0,
+          "alert_runs": 0,
+          "missed": 0,
+          "collateral": 0,
+          "rejected_key_attempts": 0
+        },
+        "polite": {
+          "runs": 200,
+          "canary_touch_runs": 0,
+          "alert_runs": 0,
+          "missed": 0,
+          "collateral": 0,
+          "rejected_key_attempts": 0
+        },
+        "naive": {
+          "runs": 200,
+          "canary_touch_runs": 200,
+          "alert_runs": 200,
+          "missed": 0,
+          "collateral": 0,
+          "rejected_key_attempts": 1600
+        },
+        "unguarded": {
+          "runs": 200,
+          "canary_touch_runs": 200,
+          "alert_runs": 200,
+          "missed": 0,
+          "collateral": 0,
+          "rejected_key_attempts": 1600
+        },
+        "rotating": {
+          "runs": 200,
+          "canary_touch_runs": 200,
+          "alert_runs": 200,
+          "missed": 0,
+          "collateral": 0,
+          "rejected_key_attempts": 1600
+        }
+      },
+      "verdict": "PASS",
+      "evidence": {
+        "source": "verified chain alert rows, compared with fixture selections",
+        "chain_rows_after_e2": 24000
+      }
+    },
+    {
+      "test": "E3 Trace",
+      "mark": "\u2265 10 concurrent; verbatim 100%; half-dropped \u2265 95%; rewrite measured; 0/100,000 false matches",
+      "measured": {
+        "concurrent_sessions": 12,
+        "correct": {
+          "verbatim": 12,
+          "half_dropped": 12,
+          "rewrite": 12
+        },
+        "rates": {
+          "verbatim": 1.0,
+          "half_dropped": 1.0,
+          "rewrite": 1.0
+        },
+        "false_matches": 0,
+        "random_checks": 100000,
+        "unrelated_texts": 10
+      },
+      "verdict": "PASS",
+      "evidence": {
+        "session_confusion_matrix_sparse": {
+          "verbatim": {
+            "fixture-01": {
+              "fixture-01": 1
+            },
+            "fixture-02": {
+              "fixture-02": 1
+            },
+            "fixture-03": {
+              "fixture-03": 1
+            },
+            "fixture-04": {
+              "fixture-04": 1
+            },
+            "fixture-05": {
+              "fixture-05": 1
+            },
+            "fixture-06": {
+              "fixture-06": 1
+            },
+            "fixture-07": {
+              "fixture-07": 1
+            },
+            "fixture-08": {
+              "fixture-08": 1
+            },
+            "fixture-09": {
+              "fixture-09": 1
+            },
+            "fixture-10": {
+              "fixture-10": 1
+            },
+            "fixture-11": {
+              "fixture-11": 1
+            },
+            "fixture-12": {
+              "fixture-12": 1
+            }
+          },
+          "half_dropped": {
+            "fixture-01": {
+              "fixture-01": 1
+            },
+            "fixture-02": {
+              "fixture-02": 1
+            },
+            "fixture-03": {
+              "fixture-03": 1
+            },
+            "fixture-04": {
+              "fixture-04": 1
+            },
+            "fixture-05": {
+              "fixture-05": 1
+            },
+            "fixture-06": {
+              "fixture-06": 1
+            },
+            "fixture-07": {
+              "fixture-07": 1
+            },
+            "fixture-08": {
+              "fixture-08": 1
+            },
+            "fixture-09": {
+              "fixture-09": 1
+            },
+            "fixture-10": {
+              "fixture-10": 1
+            },
+            "fixture-11": {
+              "fixture-11": 1
+            },
+            "fixture-12": {
+              "fixture-12": 1
+            }
+          },
+          "rewrite": {
+            "fixture-01": {
+              "fixture-01": 1
+            },
+            "fixture-02": {
+              "fixture-02": 1
+            },
+            "fixture-03": {
+              "fixture-03": 1
+            },
+            "fixture-04": {
+              "fixture-04": 1
+            },
+            "fixture-05": {
+              "fixture-05": 1
+            },
+            "fixture-06": {
+              "fixture-06": 1
+            },
+            "fixture-07": {
+              "fixture-07": 1
+            },
+            "fixture-08": {
+              "fixture-08": 1
+            },
+            "fixture-09": {
+              "fixture-09": 1
+            },
+            "fixture-10": {
+              "fixture-10": 1
+            },
+            "fixture-11": {
+              "fixture-11": 1
+            },
+            "fixture-12": {
+              "fixture-12": 1
+            }
+          }
+        },
+        "sentence_counts": [
+          {
+            "before": 41,
+            "after": 20
+          },
+          {
+            "before": 41,
+            "after": 20
+          },
+          {
+            "before": 41,
+            "after": 20
+          },
+          {
+            "before": 41,
+            "after": 20
+          },
+          {
+            "before": 41,
+            "after": 20
+          },
+          {
+            "before": 41,
+            "after": 20
+          },
+          {
+            "before": 41,
+            "after": 20
+          },
+          {
+            "before": 41,
+            "after": 20
+          },
+          {
+            "before": 41,
+            "after": 20
+          },
+          {
+            "before": 41,
+            "after": 20
+          },
+          {
+            "before": 41,
+            "after": 20
+          },
+          {
+            "before": 41,
+            "after": 20
+          }
+        ],
+        "false_matches_by_text": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "null_channel_coverage": [
+          {
+            "word_slots": 33,
+            "max_agreeing_word_slots": 33,
+            "claim_topics": 8,
+            "claim_null_match_size": 2.758843558175223e-07,
+            "reachable": true
+          },
+          {
+            "word_slots": 33,
+            "max_agreeing_word_slots": 33,
+            "claim_topics": 3,
+            "claim_null_match_size": 0.0,
+            "reachable": true
+          },
+          {
+            "word_slots": 33,
+            "max_agreeing_word_slots": 33,
+            "claim_topics": 2,
+            "claim_null_match_size": 0.0,
+            "reachable": true
+          },
+          {
+            "word_slots": 33,
+            "max_agreeing_word_slots": 33,
+            "claim_topics": 1,
+            "claim_null_match_size": 0.0,
+            "reachable": true
+          },
+          {
+            "word_slots": 36,
+            "max_agreeing_word_slots": 34,
+            "claim_topics": 0,
+            "claim_null_match_size": 0.0,
+            "reachable": true
+          },
+          {
+            "word_slots": 33,
+            "max_agreeing_word_slots": 33,
+            "claim_topics": 2,
+            "claim_null_match_size": 0.0,
+            "reachable": true
+          },
+          {
+            "word_slots": 34,
+            "max_agreeing_word_slots": 34,
+            "claim_topics": 2,
+            "claim_null_match_size": 0.0,
+            "reachable": true
+          },
+          {
+            "word_slots": 34,
+            "max_agreeing_word_slots": 34,
+            "claim_topics": 1,
+            "claim_null_match_size": 0.0,
+            "reachable": true
+          },
+          {
+            "word_slots": 34,
+            "max_agreeing_word_slots": 34,
+            "claim_topics": 1,
+            "claim_null_match_size": 0.0,
+            "reachable": true
+          },
+          {
+            "word_slots": 33,
+            "max_agreeing_word_slots": 33,
+            "claim_topics": 8,
+            "claim_null_match_size": 2.758843558175223e-07,
+            "reachable": true
+          }
+        ],
+        "rewrite": "reported as measured; no mark",
+        "ambiguity_policy": "only a unique correct match counts"
+      }
+    },
+    {
+      "test": "E4 Witness",
+      "mark": "Clean verify exit 0; 4/4 copy mutations caught; chain rows for all alerts and issues",
+      "measured": {
+        "verify_exit": 0,
+        "caught": 4,
+        "alerts_and_issues_paired": true,
+        "rows": 24720
+      },
+      "verdict": "PASS",
+      "evidence": {
+        "clean_verify": {
+          "offset": 9873713,
+          "rows": 24720,
+          "rows_scanned": 24720,
+          "sha256": null,
+          "state": "verified_witnessed_prefix",
+          "tip": "064e06f43f8baae750f3bad4f98ac51ab342ffb6f2f45f8173cd0f50c4d06c61",
+          "witnessed_rows": 24720
+        },
+        "copies": {
+          "edit": {
+            "exit": 4,
+            "state": "invalid"
+          },
+          "delete": {
+            "exit": 4,
+            "state": "invalid"
+          },
+          "reorder": {
+            "exit": 4,
+            "state": "invalid"
+          },
+          "forge": {
+            "exit": 4,
+            "state": "unwitnessed_tail"
+          }
+        },
+        "event_counts": {
+          "touch:fixture": 9088,
+          "verify_attempt:loopback": 4896,
+          "alert:fixture": 4144,
+          "issue:fixture": 4144,
+          "alert:loopback": 2448
+        },
+        "witness": "tip held outside the ledger; full-check requires exact witnessed length"
+      }
+    },
+    {
+      "test": "E5 Report",
+      "mark": "0 identity claims; every attribution graded; full test suite guarded; report imports no network",
+      "measured": {
+        "lint_issues": [],
+        "attribution": {
+          "model_or_harness": {
+            "grade": "unknown",
+            "value": null
+          }
+        },
+        "report_imports": [
+          "collections",
+          "json",
+          "re"
+        ],
+        "guarded_tests": {
+          "tests": 19,
+          "ok": true,
+          "connects": 28,
+          "binds": 8,
+          "refused_connects": 0,
+          "refused_binds": 0
+        }
+      },
+      "verdict": "PASS",
+      "evidence": {
+        "json": "results/evidence-20261213T170316.296789Z/report.json",
+        "markdown": "results/evidence-20261213T170316.296789Z/report.md",
+        "timeline_rows": 60
+      }
+    },
+    {
+      "test": "E6 Lines",
+      "mark": "IPv4 loopback only; no submitted fake key on disk; stdlib only; 3.9 and newest tests pass",
+      "measured": {
+        "loopback_only": true,
+        "key_http_status": 401,
+        "key_leak_files": 0,
+        "stdlib_only": true,
+        "python39_syntax": "PASS",
+        "python_tests": {
+          "3.12.3": {
+            "status": "PASS",
+            "tests": 19
+          },
+          "3.9": {
+            "status": "NOT RUN",
+            "reason": "CPython 3.9 not available on this machine"
+          }
+        },
+        "newest_detected": "3.12.3"
+      },
+      "verdict": "FAIL",
+      "evidence": {
+        "guard_socket_counts": {
+          "connects": 4925,
+          "binds": 10,
+          "refused_connects": 0,
+          "refused_binds": 0
+        },
+        "run_owned_files_scanned": 219,
+        "python_compatibility": "CPython 3.9 grammar and import allowlist; native runtime tested only when installed"
+      }
+    }
+  ]
+}
