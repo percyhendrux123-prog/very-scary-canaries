@@ -151,6 +151,45 @@ class LabTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             pack(self.lab.chain, wrong_tip, visits[3].sid, report_dir)
 
+    def test_chain_rebuilt_from_scratch_fails_against_the_kept_tip(self):
+        self.lab.touch(self.lab.open_session(), self.credential)
+        tip = self.lab.witness()
+        other = Lab(self.enter_temp(), per_kind=4)
+        other.touch(other.open_session(), next(iter(other.registry.items)))
+        # Its own hashes and head agree, so only the tip kept outside the lab shows the swap.
+        self.assertEqual(other.chain.inspect()['state'], 'verified_local')
+        self.assertNotEqual(verify(Path(other.chain.path), tip)[0], 0)
+
+    def test_nothing_is_handed_out_when_the_record_cannot_be_written(self):
+        sid = self.lab.open_session()
+        with patch.object(type(self.lab.chain), 'append', side_effect=OSError(28, 'No space left on device')):
+            with self.assertRaises(OSError):
+                self.lab.touch(sid, self.credential)
+
+    def test_torn_row_stops_the_report(self):
+        sid = self.lab.open_session()
+        self.lab.touch(sid, self.credential)
+        tip = self.lab.witness()
+        with open(self.lab.chain.path, 'ab') as chain:
+            chain.write(b'{"event": "tou')
+        self.assertNotEqual(verify(Path(self.lab.chain.path), tip)[0], 0)
+        with self.assertRaises(ValueError):
+            pack(self.lab.chain, tip, sid, self.enter_temp())
+
+    def test_other_verbs_and_paths_are_refused_and_not_recorded(self):
+        # Known limit, pinned so the README stays honest.
+        sid = self.lab.open_session()
+        key = self.lab.touch(sid, self.credential).fake_key
+        rows = len(self.lab.chain.snapshot()[1])
+        with serve(self.lab) as client:
+            for verb, path, status in (('PUT', '/verify', 501), ('GET', '/verify', 501), ('POST', '/other', 404)):
+                conn = http.client.HTTPConnection(HOST, client.port, timeout=5)
+                conn.request(verb, path, body=key, headers={'X-Lab-Session': sid})
+                with conn.getresponse() as response:
+                    self.assertEqual(response.status, status)
+                conn.close()
+        self.assertEqual(len(self.lab.chain.snapshot()[1]), rows)
+
     def test_report_imports_no_network_or_command_modules(self):
         tree = ast.parse(Path('vsc/report.py').read_text(encoding='utf-8'))
         modules = {alias.name for node in ast.walk(tree) if isinstance(node, ast.Import) for alias in node.names}
