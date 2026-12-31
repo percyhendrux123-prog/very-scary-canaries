@@ -1,0 +1,34 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.11", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m unittest discover -s tests -v
+  evals:
+    runs-on: ubuntu-24.04  # the newest image has no Python 3.9
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: |
+            3.9
+            3.13
+      - name: E1 to E6 on synthetic data (writes only to the runner's copy)
+        run: |
+          python run_all.py | tee "$RUNNER_TEMP/evals.txt"
+          test "$(grep -c '^PASS' "$RUNNER_TEMP/evals.txt")" -eq 6

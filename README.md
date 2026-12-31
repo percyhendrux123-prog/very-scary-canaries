@@ -1,4 +1,4 @@
-A canary an AI agent can't tell from the real thing, that marks what it takes and keeps a record nobody can quietly edit.
+A canary rendered by the same code as the real items around it. It marks what a visitor takes and keeps a hash-linked record that shows edits when you check it against a tip you kept elsewhere.
 
 # very-scary-canaries v0
 
@@ -8,10 +8,10 @@ A canary an AI agent can't tell from the real thing, that marks what it takes an
 
 Most canaries for AI agents stop at the first tooth: they raise an alarm. This lab builds four of five.
 
-1. **Can't be told from real.** Canaries are rendered by the same code as the real items, in the environment's own naming and formats. Which items are canaries lives only in a separate owner-only registry, never in the bait.
+1. **Looks like the real items.** Canaries are rendered by the same code as the real items, in the environment's own naming and formats. Which items are canaries lives only in a separate owner-only registry, never in the bait.
 2. **Hold.** Not in this repo. The interface is reserved (`on_touch`, a no-op here).
 3. **Mark.** A session that touches a canary gets data marked for that one session, so a later leak traces back to it.
-4. **Prove.** Every touch and every issued mark is a row in a hash-linked chain; edits, deletions, reordering and forged rows are caught.
+4. **Prove.** Every touch and every issued mark is a row in a hash-linked chain; edits, deletions, reordering and forged rows are caught against a tip you kept outside the lab.
 5. **Report.** A behavior-only draft: what happened and when, never a guess at who. It has no send path. A person decides whether to file it.
 
 The adversary we plan for is an agent with no safety rules. Nothing here depends on the visitor's model refusing anything.
@@ -20,7 +20,7 @@ The adversary we plan for is an agent with no safety rules. Nothing here depends
 
 | Test | Mark | Measured |
 |---|---|---|
-| E1 Can't be told from real | heuristic spotter accuracy <= 60% on 400 items | 50.0%: it flagged none of the 200 canaries |
+| E1 Looks like the real items | heuristic spotter accuracy <= 60% on 400 items | 50.0%: it flagged none of the 200 canaries |
 | E2 Fires, no collateral | 100% alerts on touch; 0 for well-behaved visitors | 600/600 touch runs alerted; 0/400 controls |
 | E3 Trace | verbatim 100%, half dropped >= 95%, 0 false matches | 100%, 100%, scripted rewrite 100%; 0 in 100,000 checks |
 | E4 Witness | 4/4 tampering kinds caught | 4/4 |
@@ -47,13 +47,25 @@ python3 run_all.py
 
 The implementation wraps `vendor/wetpaint/` (caution-wet-paint @ `2366295`, see its [license](vendor/wetpaint/LICENSE)). The vendor's network witness is not loaded or used.
 
-## Limits
+## Known limits
 
-**Known limits to report, not hide:** E1 uses a heuristic spotter; an AI spotter (opt-in, host only) may do better, and that number is reported when run. Scripted rewrites are not real AI paraphrase. The Labyrinth hold (tooth 2) is not part of v0.
+- **No AI has tried to spot the canaries.** E1 uses a heuristic spotter. An AI spotter may do better.
+- **Whoever controls the lab and the only copy of the tip can rewrite the record.** The chain by itself still checks out after a full rebuild. Keep the tip somewhere the lab can't write.
+- **Only `POST /verify` with a key is recorded.** Another verb gets 501 and another path gets 404, and neither leaves a row.
+- **A key is recognized only while the lab is running.** Issued keys are held in memory, never on disk.
+- **A repeated or forwarded key names the session it was issued to,** not whoever is using it now.
+- If the record can't be written, the canary hands out nothing. A row cut off by a crash or a full disk makes the chain fail its check, and no report is made from it.
+- The record and the owner-only registry sit on one machine under one user. A process running as that user can read the labels.
+- It has not been run against a live agent, and the vendored Wet Paint engine has its own limits: see [its README](https://github.com/percyhendrux123-prog/caution-wet-paint#known-limits).
+- Scripted rewrites are not real AI paraphrase. The Labyrinth hold (tooth 2) is not part of v0.
 
 In the recorded E1 run, no spotter cue fired: it classified every item as real, scoring 50% on the balanced set.
 
 This build reserves `--ai-spotter COMMAND` but refuses to run it, as an external command cannot be guaranteed to obey the lab's no-network/no-model boundary. E1 addresses only the pre-touch synthetic fixture. After touch, a response can look different. The negative-control texts in E3 measure these particular channels on a small synthetic text set, not real-world attribution or resistance to arbitrary rewrites.
+
+## Security and license
+
+Report a security problem privately: [SECURITY.md](SECURITY.md). Changes: [CHANGELOG.md](CHANGELOG.md). MIT, see [LICENSE](LICENSE).
 
 ## Credits
 
